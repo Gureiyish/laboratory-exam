@@ -35,7 +35,8 @@ Route::middleware('auth')->group(function () {
     })->name('logout');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    
+    Route::patch('/dashboard/profile', [DashboardController::class, 'updateProfile'])->name('profile.update');
+
 });
 
 // Admin only
