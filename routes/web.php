@@ -26,7 +26,7 @@ Route::middleware('guest')->group(function () {
 });
 
 // Logged-in users
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'active-user'])->group(function () {
     Route::post('/logout', function () {
         Auth::logout();
         request()->session()->invalidate();
@@ -40,7 +40,7 @@ Route::middleware('auth')->group(function () {
 });
 
 // Admin only
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'active-user', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::get('/charts', [AdminDashboardController::class, 'charts'])->name('charts');
     Route::get('/tables', [AdminDashboardController::class, 'tables'])->name('tables');
